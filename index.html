@@ -1,0 +1,968 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🇮🇩 Ringkasan UAS Pancasila Kelas 7</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;900&family=Merriweather:ital,wght@0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --merah: #CC0000;
+    --putih: #FFFFFF;
+    --emas: #F5A623;
+    --navy: #0A1628;
+    --biru-muda: #1E3A5F;
+    --hijau: #2D7D46;
+    --krem: #FFF8EE;
+    --abu: #f0f0f0;
+    --shadow: 0 4px 24px rgba(0,0,0,0.15);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Outfit', sans-serif;
+    background: var(--navy);
+    color: var(--navy);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* HEADER */
+  .header {
+    background: linear-gradient(135deg, var(--merah) 0%, #8B0000 100%);
+    color: white;
+    text-align: center;
+    padding: 3rem 2rem 2rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .header::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: repeating-linear-gradient(
+      45deg, transparent, transparent 10px,
+      rgba(255,255,255,0.03) 10px, rgba(255,255,255,0.03) 20px
+    );
+  }
+  .header .emoji-row {
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+    animation: bounce 1s ease-in-out infinite alternate;
+  }
+  @keyframes bounce { to { transform: translateY(-8px); } }
+  .header h1 {
+    font-size: clamp(1.8rem, 5vw, 3rem);
+    font-weight: 900;
+    letter-spacing: -1px;
+    line-height: 1.1;
+    position: relative;
+  }
+  .header p {
+    margin-top: .8rem;
+    font-size: 1.05rem;
+    opacity: .85;
+    position: relative;
+  }
+  .badge {
+    display: inline-block;
+    background: var(--emas);
+    color: var(--navy);
+    font-weight: 700;
+    font-size: .85rem;
+    padding: .35rem 1rem;
+    border-radius: 99px;
+    margin-top: 1rem;
+    position: relative;
+  }
+
+  /* NAV TABS */
+  .nav-wrap {
+    background: var(--navy);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    padding: .8rem 1rem;
+    display: flex;
+    gap: .5rem;
+    flex-wrap: wrap;
+    justify-content: center;
+    border-bottom: 2px solid var(--merah);
+  }
+  .nav-btn {
+    padding: .5rem 1.1rem;
+    border: 2px solid rgba(255,255,255,0.2);
+    border-radius: 8px;
+    background: transparent;
+    color: rgba(255,255,255,0.7);
+    font-family: 'Outfit', sans-serif;
+    font-size: .85rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all .2s;
+    white-space: nowrap;
+  }
+  .nav-btn:hover, .nav-btn.active {
+    background: var(--merah);
+    border-color: var(--merah);
+    color: white;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(204,0,0,0.4);
+  }
+
+  /* MAIN */
+  .main { padding: 2rem 1rem 4rem; max-width: 900px; margin: 0 auto; }
+
+  .section { display: none; animation: fadeIn .4s ease; }
+  .section.active { display: block; }
+  @keyframes fadeIn { from { opacity:0; transform:translateY(12px); } to { opacity:1; transform:none; } }
+
+  /* BAB CARD */
+  .bab-title {
+    font-size: 1.6rem;
+    font-weight: 900;
+    color: white;
+    margin-bottom: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: .75rem;
+  }
+  .bab-num {
+    background: var(--merah);
+    color: white;
+    width: 44px; height: 44px;
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.3rem;
+    font-weight: 900;
+    flex-shrink: 0;
+  }
+
+  .card {
+    background: white;
+    border-radius: 16px;
+    padding: 1.5rem;
+    margin-bottom: 1.25rem;
+    box-shadow: var(--shadow);
+    border-left: 5px solid var(--merah);
+    position: relative;
+    overflow: hidden;
+  }
+  .card::after {
+    content: attr(data-icon);
+    position: absolute;
+    top: -10px; right: 12px;
+    font-size: 4rem;
+    opacity: .08;
+    pointer-events: none;
+    line-height: 1;
+  }
+  .card h3 {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--merah);
+    margin-bottom: .75rem;
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+  }
+  .card h3 .icon { font-size: 1.2rem; }
+  .card p, .card li {
+    font-size: .92rem;
+    line-height: 1.65;
+    color: #2a2a2a;
+  }
+  .card ul { padding-left: 1.2rem; }
+  .card li { margin-bottom: .3rem; }
+  .card.gold { border-left-color: var(--emas); }
+  .card.gold h3 { color: #b07a00; }
+  .card.green { border-left-color: var(--hijau); }
+  .card.green h3 { color: var(--hijau); }
+  .card.blue { border-left-color: #1a56a0; }
+  .card.blue h3 { color: #1a56a0; }
+
+  /* TIMELINE */
+  .timeline { position: relative; padding-left: 2rem; }
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: .75rem; top: 0; bottom: 0;
+    width: 3px;
+    background: linear-gradient(to bottom, var(--merah), var(--emas));
+    border-radius: 3px;
+  }
+  .tl-item {
+    position: relative;
+    margin-bottom: 1.2rem;
+    background: white;
+    border-radius: 12px;
+    padding: 1rem 1.2rem;
+    box-shadow: 0 2px 12px rgba(0,0,0,.1);
+  }
+  .tl-item::before {
+    content: '';
+    position: absolute;
+    left: -1.7rem; top: 1.1rem;
+    width: 14px; height: 14px;
+    border-radius: 50%;
+    background: var(--merah);
+    border: 3px solid white;
+    box-shadow: 0 0 0 2px var(--merah);
+  }
+  .tl-date {
+    font-size: .78rem;
+    font-weight: 700;
+    color: var(--merah);
+    text-transform: uppercase;
+    letter-spacing: .5px;
+    margin-bottom: .3rem;
+  }
+  .tl-item p { font-size: .88rem; color: #333; line-height: 1.5; }
+
+  /* SILA GRID */
+  .sila-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+  }
+  .sila-card {
+    border-radius: 14px;
+    padding: 1.25rem;
+    color: white;
+    position: relative;
+    overflow: hidden;
+  }
+  .sila-card::before {
+    content: attr(data-lambang);
+    position: absolute;
+    bottom: -10px; right: 8px;
+    font-size: 5rem;
+    opacity: .15;
+    pointer-events: none;
+  }
+  .sila-card h4 {
+    font-size: .8rem;
+    font-weight: 600;
+    opacity: .85;
+    margin-bottom: .3rem;
+    text-transform: uppercase;
+    letter-spacing: .5px;
+  }
+  .sila-card h3 {
+    font-size: 1rem;
+    font-weight: 700;
+    line-height: 1.3;
+    margin-bottom: .6rem;
+  }
+  .sila-card p { font-size: .82rem; opacity: .9; line-height: 1.5; }
+  .s1 { background: linear-gradient(135deg, #1a237e, #283593); }
+  .s2 { background: linear-gradient(135deg, #b71c1c, #c62828); }
+  .s3 { background: linear-gradient(135deg, #1b5e20, #2e7d32); }
+  .s4 { background: linear-gradient(135deg, #e65100, #ef6c00); }
+  .s5 { background: linear-gradient(135deg, #1a237e 0%, #880e4f 100%); }
+
+  /* NORMA TABLE */
+  .norma-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+  }
+  .norma-card {
+    background: white;
+    border-radius: 14px;
+    padding: 1.25rem;
+    box-shadow: var(--shadow);
+    text-align: center;
+  }
+  .norma-icon { font-size: 2.5rem; margin-bottom: .5rem; }
+  .norma-card h4 { font-size: 1rem; font-weight: 700; margin-bottom: .5rem; }
+  .norma-card .sumber { font-size: .78rem; color: #888; margin-bottom: .4rem; }
+  .norma-card .sanksi {
+    font-size: .8rem;
+    background: #fef3f3;
+    border-radius: 8px;
+    padding: .4rem .6rem;
+    color: var(--merah);
+    font-weight: 600;
+  }
+  .norma-card .contoh {
+    font-size: .8rem;
+    color: #555;
+    margin-top: .4rem;
+  }
+
+  /* KUIS */
+  .kuis-box {
+    background: white;
+    border-radius: 16px;
+    padding: 1.5rem;
+    margin-bottom: 1.25rem;
+    box-shadow: var(--shadow);
+  }
+  .kuis-box h3 {
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--navy);
+    margin-bottom: .3rem;
+  }
+  .kuis-box .q-num {
+    font-size: .78rem;
+    color: var(--merah);
+    font-weight: 700;
+    margin-bottom: .5rem;
+  }
+  .kuis-options { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .8rem; }
+  .opt-btn {
+    padding: .45rem 1rem;
+    border: 2px solid #ddd;
+    border-radius: 8px;
+    background: #fafafa;
+    font-family: 'Outfit', sans-serif;
+    font-size: .85rem;
+    cursor: pointer;
+    transition: all .2s;
+    flex: 1;
+    min-width: 100px;
+  }
+  .opt-btn:hover { border-color: var(--merah); background: #fff5f5; }
+  .opt-btn.correct { background: #e8f5e9; border-color: #388e3c; color: #1b5e20; font-weight: 700; }
+  .opt-btn.wrong { background: #ffebee; border-color: #e53935; color: #b71c1c; text-decoration: line-through; }
+  .feedback { margin-top: .6rem; font-size: .85rem; font-weight: 600; min-height: 1.2em; }
+  .feedback.ok { color: #388e3c; }
+  .feedback.no { color: #e53935; }
+
+  /* SCORE */
+  .score-bar {
+    background: rgba(255,255,255,.1);
+    border-radius: 12px;
+    padding: 1rem 1.5rem;
+    margin-bottom: 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: .5rem;
+  }
+  .score-bar span { color: white; font-size: .9rem; font-weight: 600; }
+  .score-bar .score-num { font-size: 2rem; font-weight: 900; color: var(--emas); }
+
+  /* INGAT CEPAT */
+  .tip-box {
+    background: linear-gradient(135deg, #FFF3E0, #FFF8F0);
+    border: 2px solid var(--emas);
+    border-radius: 14px;
+    padding: 1.2rem 1.5rem;
+    margin-bottom: 1.2rem;
+  }
+  .tip-box h4 {
+    color: #b07a00;
+    font-weight: 700;
+    font-size: .9rem;
+    margin-bottom: .5rem;
+    display: flex; gap: .4rem; align-items: center;
+  }
+  .tip-box p, .tip-box li { font-size: .88rem; color: #5a3e00; line-height: 1.6; }
+  .tip-box ul { padding-left: 1.1rem; }
+
+  .highlight {
+    background: var(--emas);
+    color: var(--navy);
+    font-weight: 700;
+    padding: .1rem .4rem;
+    border-radius: 4px;
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 500px) {
+    .sila-grid { grid-template-columns: 1fr; }
+    .norma-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="emoji-row">🇮🇩 📚 ✨</div>
+  <h1>Ringkasan UAS<br>Pendidikan Pancasila</h1>
+  <p>SMP/MTs Kelas VII — Lengkap, Padat, Mudah Diingat</p>
+  <div class="badge">⭐ 5 BAB · Latihan Soal · Tips Hafalan</div>
+</div>
+
+<div class="nav-wrap">
+  <button class="nav-btn active" onclick="showTab('bab1')">📜 BAB 1</button>
+  <button class="nav-btn" onclick="showTab('bab2')">⭐ BAB 2</button>
+  <button class="nav-btn" onclick="showTab('bab3')">⚖️ BAB 3</button>
+  <button class="nav-btn" onclick="showTab('bab4')">🌏 BAB 4</button>
+  <button class="nav-btn" onclick="showTab('bab5')">🗺️ BAB 5</button>
+  <button class="nav-btn" onclick="showTab('kuis')">🧠 KUIS</button>
+</div>
+
+<div class="main">
+
+<!-- ===== BAB 1 ===== -->
+<div class="section active" id="bab1">
+  <div class="bab-title"><div class="bab-num">1</div>Sejarah Kelahiran Pancasila</div>
+
+  <div class="tip-box">
+    <h4>💡 Kunci Ingat Cepat: 3 Tahap Lahirnya Pancasila</h4>
+    <p><strong>BPUPK → Panitia Sembilan → PPKI</strong><br>
+    Tanggal: <span class="highlight">1 Juni</span> (lahir) → <span class="highlight">22 Juni</span> (Piagam Jakarta) → <span class="highlight">18 Agustus</span> (ditetapkan)</p>
+  </div>
+
+  <div class="card" data-icon="🏛️">
+    <h3><span class="icon">🏛️</span> BPUPK — Pembentukan & Sidang Pertama</h3>
+    <ul>
+      <li>Dibentuk Jepang: <strong>1 Maret 1945</strong>, dilantik <strong>29 April 1945</strong></li>
+      <li>Nama Jepang: <em>Dokuritsu Zyunbi Tyoosakai</em></li>
+      <li>Ketua: <strong>dr. K.R.T. Radjiman Wedyodiningrat</strong></li>
+      <li>Wakil: Ichibangase Yosio (Jepang) & R.P. Soeroso (Indonesia)</li>
+      <li>Anggota: semula 62 orang, bertambah menjadi 76 orang</li>
+      <li>Sidang I: <strong>29 Mei – 1 Juni 1945</strong> (membahas dasar negara)</li>
+      <li>Sidang II: <strong>10–17 Juli 1945</strong> (merancang UUD)</li>
+      <li>Tempat sidang: Gedung Chuo Sangi In (kini = <strong>Gedung Pancasila</strong>, Jl. Pejambon No.6 Jakarta)</li>
+    </ul>
+  </div>
+
+  <div class="card gold" data-icon="🗓️">
+    <h3><span class="icon">📅</span> 1 Juni 1945 — Pancasila Lahir!</h3>
+    <ul>
+      <li>Ir. Sukarno berpidato mengusulkan dasar negara</li>
+      <li>5 prinsip: <strong>Kebangsaan, Internasionalisme/Peri Kemanusiaan, Mufakat/Demokrasi, Kesejahteraan Sosial, Ketuhanan</strong></li>
+      <li>Diberi nama <strong>Pancasila</strong> → <em>Panca</em> = lima, <em>Sila</em> = dasar</li>
+      <li>Diperingati sebagai <strong>Hari Lahir Pancasila</strong> (Kepres No. 24 Tahun 2016)</li>
+    </ul>
+  </div>
+
+  <div class="bab-title" style="margin-top:1.5rem;font-size:1.1rem;"><div class="bab-num" style="font-size:1rem;width:36px;height:36px;">📜</div>Panitia Sembilan & Piagam Jakarta</div>
+
+  <div class="card green" data-icon="9️⃣">
+    <h3><span class="icon">9️⃣</span> Anggota Panitia Sembilan</h3>
+    <ul>
+      <li>Ir. Sukarno (ketua)</li>
+      <li>Drs. Moh. Hatta (wakil ketua)</li>
+      <li>Mr. Achmad Soebardjo</li>
+      <li>Mr. Muhammad Yamin</li>
+      <li>K.H. Wachid Hasyim</li>
+      <li>Abdul Kahar Muzakir</li>
+      <li>Abikoesno Tjokrosoejoso</li>
+      <li>H. Agus Salim</li>
+      <li>Mr. Alexander Andries Maramis</li>
+    </ul>
+  </div>
+
+  <div class="card" data-icon="📋">
+    <h3><span class="icon">📋</span> Piagam Jakarta — 22 Juni 1945</h3>
+    <p>Rumusan Pancasila dalam Piagam Jakarta:</p>
+    <ul>
+      <li>Ketuhanan <em>dengan kewajiban menjalankan syariat Islam bagi pemeluk-pemeluknya</em></li>
+      <li>Kemanusiaan yang adil dan beradab</li>
+      <li>Persatuan Indonesia</li>
+      <li>Kerakyatan yang dipimpin oleh hikmat kebijaksanaan dalam permusyawaratan-perwakilan</li>
+      <li>Keadilan sosial bagi seluruh rakyat Indonesia</li>
+    </ul>
+    <p style="margin-top:.6rem;color:#888;font-size:.82rem;">Disebut juga: <em>"Mukadimah"</em> (Sukarno), <em>"Piagam Jakarta"</em> (Yamin), <em>"Gentlemen's Agreement"</em> (Soekiman)</p>
+  </div>
+
+  <div class="bab-title" style="margin-top:1.5rem;font-size:1.1rem;"><div class="bab-num" style="font-size:1rem;width:36px;height:36px;">🕊️</div>Proklamasi & Penetapan Pancasila</div>
+
+  <div class="timeline">
+    <div class="tl-item">
+      <div class="tl-date">7 Agustus 1945</div>
+      <p>PPKI dibentuk (<em>Dokuritsu Zyunbi Iinkai</em>). Ketua: Ir. Sukarno, Wakil: Drs. Moh. Hatta. 21 anggota.</p>
+    </div>
+    <div class="tl-item">
+      <div class="tl-date">6 & 9 Agustus 1945</div>
+      <p>Hiroshima & Nagasaki dibom atom → Jepang melemah.</p>
+    </div>
+    <div class="tl-item">
+      <div class="tl-date">16 Agustus 1945 — Peristiwa Rengasdengklok</div>
+      <p>Golongan muda (Soekarni, Wikana, Chaerul Saleh) "menculik" Sukarno-Hatta ke Rengasdengklok, Karawang untuk mendesak proklamasi segera.</p>
+    </div>
+    <div class="tl-item">
+      <div class="tl-date">17 Agustus 1945 — Proklamasi!</div>
+      <p>Pukul 10.00 WIB, Ir. Sukarno membacakan teks proklamasi di Jl. Pegangsaan Timur No.56 Jakarta. Bendera dijahit <strong>Fatmawati</strong>, dikibarkan oleh Latief Hendradiningrat & Suhud. Teks ditik oleh <strong>Sayuti Melik</strong>.</p>
+    </div>
+    <div class="tl-item">
+      <div class="tl-date">18 Agustus 1945 — Pancasila Ditetapkan</div>
+      <p>PPKI bersidang: menetapkan UUD 1945 dan Pancasila sebagai dasar negara. Sila 1 diubah dari Piagam Jakarta menjadi <strong>"Ketuhanan Yang Maha Esa"</strong> atas usulan Moh. Hatta.</p>
+    </div>
+  </div>
+
+  <div class="tip-box" style="margin-top:1rem;">
+    <h4>🔑 Tips Hafal Tanggal Penting</h4>
+    <ul>
+      <li><strong>1-3-1945</strong>: BPUPK dibentuk</li>
+      <li><strong>29/4/1945</strong>: BPUPK dilantik</li>
+      <li><strong>1/6/1945</strong>: Pancasila diusulkan (Hari Lahir Pancasila)</li>
+      <li><strong>22/6/1945</strong>: Piagam Jakarta</li>
+      <li><strong>7/8/1945</strong>: PPKI dibentuk</li>
+      <li><strong>17/8/1945</strong>: Proklamasi Kemerdekaan</li>
+      <li><strong>18/8/1945</strong>: Pancasila ditetapkan</li>
+    </ul>
+  </div>
+</div>
+
+<!-- ===== BAB 2 ===== -->
+<div class="section" id="bab2">
+  <div class="bab-title"><div class="bab-num">2</div>Penerapan Nilai-Nilai Pancasila</div>
+
+  <div class="tip-box">
+    <h4>💡 Hafal Sila: KTPKK</h4>
+    <p><strong>K</strong>etuhanan · <strong>K</strong>emanusiaan · <strong>P</strong>ersatuan · <strong>K</strong>erakyatan · <strong>K</strong>eadilan</p>
+    <p>Lambang: <strong>Bintang · Rantai · Pohon Beringin · Kepala Banteng · Padi & Kapas</strong></p>
+  </div>
+
+  <div class="sila-grid">
+    <div class="sila-card s1" data-lambang="⭐">
+      <h4>Sila ke-1</h4>
+      <h3>Ketuhanan Yang Maha Esa</h3>
+      <p>Lambang: <strong>Bintang Emas</strong><br>6 agama diakui negara: Islam, Kristen, Katolik, Hindu, Buddha, Khonghucu.<br><em>Contoh: toleransi, beribadah sesuai agama</em></p>
+    </div>
+    <div class="sila-card s2" data-lambang="⛓️">
+      <h4>Sila ke-2</h4>
+      <h3>Kemanusiaan yang Adil dan Beradab</h3>
+      <p>Lambang: <strong>Rantai</strong><br>Menghargai HAM, tidak diskriminasi.<br><em>Contoh: peduli sesama, menjadi relawan</em></p>
+    </div>
+    <div class="sila-card s3" data-lambang="🌳">
+      <h4>Sila ke-3</h4>
+      <h3>Persatuan Indonesia</h3>
+      <p>Lambang: <strong>Pohon Beringin</strong><br>Cinta tanah air, tidak membeda-bedakan SARA.<br><em>Contoh: berteman tanpa membeda suku</em></p>
+    </div>
+    <div class="sila-card s4" data-lambang="🐂">
+      <h4>Sila ke-4</h4>
+      <h3>Kerakyatan yang Dipimpin oleh Hikmat Kebijaksanaan...</h3>
+      <p>Lambang: <strong>Kepala Banteng</strong><br>Demokrasi Pancasila, musyawarah mufakat.<br><em>Contoh: pemilihan ketua kelas, OSIS</em></p>
+    </div>
+    <div class="sila-card s5" data-lambang="🌾">
+      <h4>Sila ke-5</h4>
+      <h3>Keadilan Sosial bagi Seluruh Rakyat Indonesia</h3>
+      <p>Lambang: <strong>Padi & Kapas</strong><br>Kemakmuran merata, gotong royong.<br><em>Contoh: bakti sosial, membiasakan antre</em></p>
+    </div>
+  </div>
+
+  <div class="card" data-icon="🎯">
+    <h3><span class="icon">🎯</span> 4 Manfaat Pancasila sebagai Dasar Negara</h3>
+    <ul>
+      <li><strong>Pedoman hidup</strong> → dasar pengambilan keputusan</li>
+      <li><strong>Sumber hukum</strong> → semua aturan tidak boleh bertentangan Pancasila</li>
+      <li><strong>Cita-cita bangsa</strong> → tujuan kehidupan berbangsa</li>
+      <li><strong>Kepribadian bangsa</strong> → identitas Indonesia</li>
+    </ul>
+  </div>
+
+  <div class="card blue" data-icon="📣">
+    <h3><span class="icon">📣</span> 2 Hari Peringatan Nasional Pancasila</h3>
+    <ul>
+      <li><strong>1 Juni</strong> = Hari Lahir Pancasila (Kepres No.24/2016)</li>
+      <li><strong>1 Oktober</strong> = Hari Kesaktian Pancasila (memperingati peristiwa G30S)</li>
+    </ul>
+  </div>
+
+  <div class="card gold" data-icon="🦅">
+    <h3><span class="icon">🦅</span> Lambang Garuda Pancasila</h3>
+    <p>Dirancang oleh <strong>Sultan Hamid II</strong>, dimodifikasi Sukarno (tambah jambul di kepala). Pita bertuliskan <strong>Bhinneka Tunggal Ika</strong>.<br>
+    Panitia Lencana Negara: koordinator = Sultan Hamid II, ketua = Muhammad Yamin.</p>
+  </div>
+
+  <div class="tip-box">
+    <h4>📌 Ingat: Penerapan Sila di Masyarakat</h4>
+    <ul>
+      <li><strong>Sila 1</strong>: tidak memaksakan agama, menjaga kerukunan antarumat beragama</li>
+      <li><strong>Sila 2</strong>: peduli, simpati, empati, mengakui kesederajatan manusia</li>
+      <li><strong>Sila 3</strong>: persaudaraan, tidak membeda-bedakan SARA, cinta tanah air</li>
+      <li><strong>Sila 4</strong>: musyawarah, menghargai pendapat orang lain, mematuhi aturan</li>
+      <li><strong>Sila 5</strong>: antre, bakti sosial, bersikap adil, belajar sungguh-sungguh</li>
+    </ul>
+  </div>
+</div>
+
+<!-- ===== BAB 3 ===== -->
+<div class="section" id="bab3">
+  <div class="bab-title"><div class="bab-num">3</div>Patuh Terhadap Norma</div>
+
+  <div class="tip-box">
+    <h4>💡 Ingat 4 Jenis Norma: <strong>AKHK</strong></h4>
+    <p><strong>A</strong>gama · <strong>K</strong>esusilaan · <strong>K</strong>esopanan · <strong>H</strong>ukum</p>
+    <p>Sanksi terkeras = <strong>Norma Hukum</strong> (tertulis, paling tegas)</p>
+  </div>
+
+  <div class="card" data-icon="👤">
+    <h3><span class="icon">👤</span> Manusia sebagai Makhluk Monodualis</h3>
+    <ul>
+      <li><strong>Makhluk Tuhan</strong>: ciptaan Tuhan paling sempurna, wajib beribadah</li>
+      <li><strong>Makhluk Individu</strong>: punya ciri khas, kebutuhan fisik (makan, minum) & non-fisik (bahagia, aman)</li>
+      <li><strong>Makhluk Sosial</strong>: tidak bisa hidup sendiri, butuh interaksi dan kerja sama</li>
+    </ul>
+  </div>
+
+  <div class="card gold" data-icon="📖">
+    <h3><span class="icon">📖</span> Pengertian Norma</h3>
+    <p>Norma = <strong>aturan/kaidah</strong> yang menjadi petunjuk bagi manusia untuk bertindak yang sebaiknya dilakukan dan tidak dilakukan. Syarat berlakunya norma:</p>
+    <ul>
+      <li>Ada <strong>perintah</strong> (anjuran yang harus dilaksanakan)</li>
+      <li>Ada <strong>larangan</strong> (yang tidak boleh dilakukan)</li>
+      <li>Ada <strong>sanksi</strong> (hukuman bagi pelanggar)</li>
+      <li>Bersifat <strong>mengikat dan memaksa</strong></li>
+    </ul>
+  </div>
+
+  <div class="norma-grid">
+    <div class="norma-card">
+      <div class="norma-icon">🙏</div>
+      <h4>Norma Agama</h4>
+      <div class="sumber">Sumber: Tuhan / Kitab Suci</div>
+      <div class="sanksi">Sanksi: Dosa</div>
+      <div class="contoh">Contoh: beribadah, bersedekah, tidak mencuri</div>
+    </div>
+    <div class="norma-card">
+      <div class="norma-icon">💝</div>
+      <h4>Norma Kesusilaan</h4>
+      <div class="sumber">Sumber: Hati nurani / suara hati</div>
+      <div class="sanksi">Sanksi: Malu, menyesal, bersalah</div>
+      <div class="contoh">Contoh: selalu berbuat jujur</div>
+    </div>
+    <div class="norma-card">
+      <div class="norma-icon">🤝</div>
+      <h4>Norma Kesopanan</h4>
+      <div class="sumber">Sumber: Kebiasaan masyarakat</div>
+      <div class="sanksi">Sanksi: Dikucilkan, dicemooh</div>
+      <div class="contoh">Contoh: antre, berpakaian sopan, cara bicara</div>
+    </div>
+    <div class="norma-card">
+      <div class="norma-icon">⚖️</div>
+      <h4>Norma Hukum</h4>
+      <div class="sumber">Sumber: Lembaga resmi negara (DPR, dsb.)</div>
+      <div class="sanksi">Sanksi: Penjara, denda, hukuman mati ⚠️ PALING TEGAS</div>
+      <div class="contoh">Contoh: UU, tata tertib sekolah</div>
+    </div>
+  </div>
+
+  <div class="card green" data-icon="🔗">
+    <h3><span class="icon">🔗</span> Hubungan Antarnorma</h3>
+    <ul>
+      <li>Keempat norma <strong>saling melengkapi</strong></li>
+      <li>Norma agama, kesusilaan, kesopanan → sanksinya kurang memberi efek jera</li>
+      <li>Norma hukum diperlukan untuk memberikan <strong>sanksi tegas & efek jera</strong></li>
+      <li>Contoh mencuri: Dosa (agama) + Malu (kesusilaan) + Dicemooh (kesopanan) + <strong>Penjara maksimal 5 tahun</strong> (Pasal 362 KUHP)</li>
+    </ul>
+  </div>
+
+  <div class="card blue" data-icon="🏫">
+    <h3><span class="icon">🏫</span> Fungsi Norma dalam Masyarakat</h3>
+    <ul>
+      <li>Menciptakan <strong>ketertiban dan keamanan</strong></li>
+      <li>Menjadi <strong>penuntun/pedoman</strong> dalam bertindak</li>
+      <li>Memberikan <strong>sanksi</strong> bagi pelanggar</li>
+      <li>Menjadi <strong>pengendali perilaku</strong></li>
+      <li>Menciptakan <strong>keadilan</strong></li>
+    </ul>
+  </div>
+
+  <div class="tip-box">
+    <h4>📌 Norma Adat</h4>
+    <ul>
+      <li>Bersumber dari tradisi/kebiasaan kelompok masyarakat</li>
+      <li>Ditetapkan ketua adat secara turun-temurun</li>
+      <li>Dijamin oleh Pasal 18B ayat (2) UUD 1945</li>
+      <li>Contoh: selametan (Jawa), Nyepi/no-elektronik (Bali), jalan tanpa alas kaki suku Baduy (Banten)</li>
+    </ul>
+  </div>
+</div>
+
+<!-- ===== BAB 4 ===== -->
+<div class="section" id="bab4">
+  <div class="bab-title"><div class="bab-num">4</div>Keberagaman Bangsa dalam Bingkai Bhinneka Tunggal Ika</div>
+
+  <div class="tip-box">
+    <h4>💡 Bhinneka Tunggal Ika = "Berbeda-beda tetapi tetap satu jua"</h4>
+    <p>Indonesia: &gt;300 suku bangsa, 6 agama resmi, ribuan bahasa daerah → semuanya satu: <strong>NKRI</strong></p>
+  </div>
+
+  <div class="card" data-icon="🌈">
+    <h3><span class="icon">🌈</span> Makna Keberagaman</h3>
+    <ul>
+      <li>Keberagaman = fitrah manusia yang tidak bisa dihilangkan</li>
+      <li>Dampak positif: banyak karya budaya, kreativitas meningkat, kekayaan bangsa</li>
+      <li>Dampak negatif: potensi konflik jika tidak dikelola</li>
+      <li>Kunci: <strong>saling menghormati dan menghargai perbedaan</strong></li>
+    </ul>
+  </div>
+
+  <div class="card gold" data-icon="🗺️">
+    <h3><span class="icon">🗺️</span> Faktor Penyebab Keberagaman Indonesia</h3>
+    <ul>
+      <li><strong>Letak strategis</strong>: diapit 2 samudra (Pasifik & Hindia) dan 2 benua (Asia & Australia) → jalur perdagangan internasional</li>
+      <li><strong>Negara Kepulauan</strong>: ribuan pulau, 5 pulau besar (Kalimantan, Sumatra, Papua, Sulawesi, Jawa)</li>
+      <li><strong>Perbedaan kondisi alam</strong>: pegunungan, pantai, dataran → gaya hidup berbeda</li>
+    </ul>
+  </div>
+
+  <div class="card green" data-icon="🕌">
+    <h3><span class="icon">🕌</span> Keberagaman SARA di Indonesia</h3>
+    <p><strong>Suku:</strong> >300 suku bangsa (Baduy, Minangkabau, Jawa, Bali, dsb.)<br>
+    <strong>Agama:</strong> 6 agama resmi — Islam (Masjid), Kristen Protestan (Gereja), Katolik (Gereja Katedral), Hindu (Pura), Buddha (Vihara), Khonghucu (Klenteng)<br>
+    <strong>Ras:</strong> beragam ras di kepulauan Nusantara<br>
+    <strong>Antargolongan:</strong> perbedaan status sosial, profesi, pandangan</p>
+  </div>
+
+  <div class="card blue" data-icon="🔄">
+    <h3><span class="icon">🔄</span> Perubahan Sosial & Sikap yang Tepat</h3>
+    <ul>
+      <li>Perubahan sosial bisa dari dalam (internal) atau luar (eksternal/globalisasi)</li>
+      <li>Sikap menghadapi perubahan: <strong>selektif</strong> → ambil yang positif, tolak yang negatif</li>
+      <li>Jangan menyikapi perbedaan dengan: fanatisme berlebihan, konflik SARA</li>
+      <li>Harus: toleran, gotong royong, saling menghargai</li>
+    </ul>
+  </div>
+
+  <div class="card" data-icon="🏅">
+    <h3><span class="icon">🏅</span> Bhinneka Tunggal Ika</h3>
+    <ul>
+      <li>Semboyan nasional Indonesia</li>
+      <li>Dikutip dari Kitab Sutasoma karya Empu Tantular (zaman Majapahit)</li>
+      <li>Tercantum dalam pita yang dicengkeram Garuda Pancasila</li>
+      <li>Maknanya: meskipun berbeda-beda, tetap SATU bangsa</li>
+    </ul>
+  </div>
+
+  <div class="tip-box">
+    <h4>📌 Cara Menjaga Persatuan dalam Keberagaman</h4>
+    <ul>
+      <li>Tidak membeda-bedakan teman berdasarkan SARA</li>
+      <li>Menghargai budaya daerah lain</li>
+      <li>Berpartisipasi dalam kegiatan lintas budaya</li>
+      <li>Menjunjung Bhinneka Tunggal Ika dalam keseharian</li>
+    </ul>
+  </div>
+</div>
+
+<!-- ===== BAB 5 ===== -->
+<div class="section" id="bab5">
+  <div class="bab-title"><div class="bab-num">5</div>Wilayah Negara Kesatuan Republik Indonesia</div>
+
+  <div class="tip-box">
+    <h4>💡 Unsur Negara: <strong>W-R-P-P</strong></h4>
+    <p><strong>W</strong>ilayah · <strong>R</strong>akyat · <strong>P</strong>emerintah berdaulat · <strong>P</strong>engakuan negara lain</p>
+    <p>3 pertama = syarat <strong>konstitutif</strong> (mutlak harus ada). Yang ke-4 = syarat <strong>deklaratif</strong> (tambahan).</p>
+  </div>
+
+  <div class="card" data-icon="🌍">
+    <h3><span class="icon">🌍</span> Makna Negara — Menurut Para Ahli</h3>
+    <ul>
+      <li><strong>Roger H. Soltau</strong>: alat/wewenang yang mengatur persoalan bersama atas nama masyarakat</li>
+      <li><strong>Harold J. Laski</strong>: masyarakat yang diintegrasikan, memiliki wewenang memaksa yang sah</li>
+      <li><strong>Max Weber</strong>: masyarakat yang memonopoli penggunaan kekerasan fisik secara sah di suatu wilayah</li>
+      <li><strong>Miriam Budiardjo</strong>: organisasi dalam suatu wilayah dengan kekuasaan tertinggi yang sah dan ditaati rakyatnya</li>
+    </ul>
+  </div>
+
+  <div class="card gold" data-icon="📝">
+    <h3><span class="icon">📝</span> Unsur-Unsur Negara (Konvensi Montevideo 1933)</h3>
+    <ul>
+      <li><strong>Wilayah</strong>: mencakup darat, laut, udara & bawah tanah</li>
+      <li><strong>Rakyat</strong>: orang yang mendiami wilayah dan ingin bersatu</li>
+      <li><strong>Pemerintahan yang berdaulat</strong>: lembaga negara & identitas negara</li>
+      <li><strong>Pengakuan negara lain</strong>:
+        <ul>
+          <li>De facto: pengakuan berdasarkan fakta berdirinya negara</li>
+          <li>De jure: pengakuan berdasarkan pertimbangan hukum/perjanjian</li>
+        </ul>
+      </li>
+    </ul>
+  </div>
+
+  <div class="card green" data-icon="🌊">
+    <h3><span class="icon">🌊</span> Wilayah NKRI</h3>
+    <p>Diatur UU No.43 Tahun 2008 tentang Wilayah Negara. NKRI = <strong>negara kepulauan berciri nusantara</strong> (pulau-pulau terhubung, bukan terpisah).</p>
+    <ul>
+      <li><strong>Wilayah Darat</strong>: daratan seluruh pulau Indonesia</li>
+      <li><strong>Wilayah Laut</strong>:
+        <ul>
+          <li>Laut Teritorial: 12 mil dari garis pangkal</li>
+          <li>Zona Tambahan: 24 mil dari garis pangkal</li>
+          <li>ZEE (Zona Ekonomi Eksklusif): 200 mil → hak kelola sumber daya</li>
+          <li>Landas Kontinen: dasar laut sampai 200 mil</li>
+        </ul>
+      </li>
+      <li><strong>Wilayah Udara</strong>: ruang udara di atas daratan dan laut teritorial</li>
+    </ul>
+  </div>
+
+  <div class="card blue" data-icon="🤝">
+    <h3><span class="icon">🤝</span> Indonesia sebagai Negara Kesatuan</h3>
+    <ul>
+      <li>Dipilih para pendiri bangsa dalam sidang BPUPK (Sukarno, Hatta, Soepomo mendukung negara kesatuan)</li>
+      <li>Kemerdekaan diakui Belanda melalui <strong>Konferensi Meja Bundar (KMB)</strong> di Den Haag, Belanda</li>
+      <li>Sistem pemerintahan: <strong>Presidensial</strong></li>
+      <li>Dasar hukum: UUD NRI 1945</li>
+    </ul>
+  </div>
+
+  <div class="card" data-icon="🛡️">
+    <h3><span class="icon">🛡️</span> Upaya Menjaga Keutuhan Wilayah</h3>
+    <ul>
+      <li>Tingkat <strong>keluarga</strong>: rukun, harmonis, saling menghormati</li>
+      <li>Tingkat <strong>sekolah</strong>: gotong royong kebersihan kelas, menghargai teman</li>
+      <li>Tingkat <strong>masyarakat</strong>: ronda malam, gotong royong lingkungan</li>
+      <li>Tingkat <strong>bangsa</strong>: bela negara, menjaga NKRI dari ancaman</li>
+    </ul>
+  </div>
+
+  <div class="tip-box">
+    <h4>📌 Ingat Cepat Wilayah Laut NKRI</h4>
+    <ul>
+      <li>12 mil = Laut Teritorial (kedaulatan penuh)</li>
+      <li>24 mil = Zona Tambahan (penegakan hukum)</li>
+      <li>200 mil = ZEE (hak sumber daya alam)</li>
+    </ul>
+  </div>
+</div>
+
+<!-- ===== KUIS ===== -->
+<div class="section" id="kuis">
+  <div class="bab-title"><div class="bab-num">🧠</div>Latihan Soal UAS</div>
+
+  <div class="score-bar">
+    <span>Skor Kamu:</span>
+    <span class="score-num" id="scoreNum">0</span>
+    <span>/ <span id="totalQ">10</span></span>
+    <button onclick="resetKuis()" style="background:var(--merah);color:white;border:none;padding:.4rem 1rem;border-radius:8px;font-family:'Outfit',sans-serif;font-weight:600;cursor:pointer;">🔄 Reset</button>
+  </div>
+
+  <div id="kuis-container"></div>
+</div>
+
+</div><!-- /main -->
+
+<script>
+// TAB NAVIGATION
+function showTab(id) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  const idx = ['bab1','bab2','bab3','bab4','bab5','kuis'].indexOf(id);
+  document.querySelectorAll('.nav-btn')[idx].classList.add('active');
+  window.scrollTo({top: 0, behavior: 'smooth'});
+}
+
+// KUIS DATA
+const kuisData = [
+  {
+    q: "Pada tanggal berapa BPUPK dibentuk oleh Jepang?",
+    opts: ["1 Maret 1945","29 April 1945","1 Juni 1945","7 Agustus 1945"],
+    ans: 0,
+    tip: "BPUPK dibentuk 1 Maret 1945, dilantik 29 April 1945."
+  },
+  {
+    q: "Siapa ketua BPUPK?",
+    opts: ["Ir. Sukarno","Drs. Moh. Hatta","dr. K.R.T. Radjiman Wedyodiningrat","Mr. Soepomo"],
+    ans: 2,
+    tip: "dr. K.R.T. Radjiman Wedyodiningrat adalah ketua BPUPK."
+  },
+  {
+    q: "Pancasila pertama kali diperkenalkan Ir. Sukarno pada tanggal:",
+    opts: ["29 Mei 1945","1 Juni 1945","22 Juni 1945","18 Agustus 1945"],
+    ans: 1,
+    tip: "1 Juni 1945 = Hari Lahir Pancasila, saat Sukarno berpidato di sidang BPUPK."
+  },
+  {
+    q: "Sila pertama dalam Piagam Jakarta (22 Juni 1945) berbunyi:",
+    opts: ["Ketuhanan Yang Maha Esa","Ketuhanan yang Berkebudayaan","Ketuhanan dengan kewajiban menjalankan syariat Islam bagi pemeluk-pemeluknya","Ketuhanan yang Adil dan Beradab"],
+    ans: 2,
+    tip: "Sila 1 di Piagam Jakarta lebih panjang — diubah Moh. Hatta pada 18 Agustus 1945 menjadi 'Ketuhanan Yang Maha Esa'."
+  },
+  {
+    q: "Teks proklamasi kemerdekaan ditik oleh siapa?",
+    opts: ["Ir. Sukarno","Drs. Moh. Hatta","Sayuti Melik","Achmad Soebardjo"],
+    ans: 2,
+    tip: "Sayuti Melik yang mengetik teks proklamasi. Sukarno yang menulis tangan, Hatta yang mendiktekan."
+  },
+  {
+    q: "Lambang sila ke-3 'Persatuan Indonesia' adalah:",
+    opts: ["Bintang","Rantai","Pohon Beringin","Kepala Banteng"],
+    ans: 2,
+    tip: "Pohon Beringin = Persatuan Indonesia (Sila 3). Bintang = Sila 1, Rantai = Sila 2, Banteng = Sila 4, Padi&Kapas = Sila 5."
+  },
+  {
+    q: "Norma yang memiliki sanksi paling tegas adalah:",
+    opts: ["Norma Agama","Norma Kesusilaan","Norma Kesopanan","Norma Hukum"],
+    ans: 3,
+    tip: "Norma Hukum sanksinya paling tegas (penjara, denda, dll.) dan tertulis dengan jelas."
+  },
+  {
+    q: "Bhinneka Tunggal Ika artinya:",
+    opts: ["Bersatu kita teguh","Berbeda-beda tetapi tetap satu jua","Bangsa yang kuat","Dari Sabang sampai Merauke"],
+    ans: 1,
+    tip: "Bhinneka Tunggal Ika = 'berbeda-beda tetapi tetap satu jua' dari Kitab Sutasoma (Empu Tantular)."
+  },
+  {
+    q: "Syarat konstitutif (mutlak) suatu negara adalah:",
+    opts: ["Wilayah, Rakyat, Pemerintah berdaulat","Wilayah, Rakyat, Pengakuan negara lain","Rakyat, Pemerintah, Mata uang","Wilayah, Bahasa, Bendera"],
+    ans: 0,
+    tip: "Syarat konstitutif (mutlak): Wilayah, Rakyat, Pemerintah berdaulat. Pengakuan negara lain = syarat deklaratif (tambahan)."
+  },
+  {
+    q: "Belanda mengakui kemerdekaan Indonesia melalui:",
+    opts: ["Perjanjian Linggarjati","Perjanjian Renville","Konferensi Meja Bundar","Perjanjian Roem-Royen"],
+    ans: 2,
+    tip: "Pengakuan kedaulatan Indonesia oleh Belanda = melalui Konferensi Meja Bundar (KMB) di Den Haag, Belanda."
+  }
+];
+
+let answered = new Array(kuisData.length).fill(false);
+let score = 0;
+
+function renderKuis() {
+  const container = document.getElementById('kuis-container');
+  container.innerHTML = kuisData.map((item, i) => `
+    <div class="kuis-box" id="kuis-${i}">
+      <div class="q-num">Soal ${i+1} dari ${kuisData.length}</div>
+      <h3>${item.q}</h3>
+      <div class="kuis-options">
+        ${item.opts.map((opt, j) => `
+          <button class="opt-btn" onclick="checkAns(${i},${j})" id="opt-${i}-${j}">${String.fromCharCode(65+j)}. ${opt}</button>
+        `).join('')}
+      </div>
+      <div class="feedback" id="fb-${i}"></div>
+    </div>
+  `).join('');
+  document.getElementById('totalQ').textContent = kuisData.length;
+  document.getElementById('scoreNum').textContent = '0';
+}
+
+function checkAns(qi, oi) {
+  if (answered[qi]) return;
+  answered[qi] = true;
+  const correct = kuisData[qi].ans;
+  const fb = document.getElementById('fb-'+qi);
+
+  for (let j = 0; j < kuisData[qi].opts.length; j++) {
+    const btn = document.getElementById('opt-'+qi+'-'+j);
+    btn.disabled = true;
+    if (j === correct) btn.classList.add('correct');
+    else if (j === oi && j !== correct) btn.classList.add('wrong');
+  }
+
+  if (oi === correct) {
+    score++;
+    document.getElementById('scoreNum').textContent = score;
+    fb.className = 'feedback ok';
+    fb.textContent = '✅ Benar! ' + kuisData[qi].tip;
+  } else {
+    fb.className = 'feedback no';
+    fb.textContent = '❌ Salah. ' + kuisData[qi].tip;
+  }
+}
+
+function resetKuis() {
+  answered = new Array(kuisData.length).fill(false);
+  score = 0;
+  renderKuis();
+}
+
+renderKuis();
+</script>
+</body>
+</html>
